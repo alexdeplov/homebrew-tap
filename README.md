@@ -3,6 +3,16 @@
 [Jellynote](https://getjellynote.app/) is a free Jellyfin music player for macOS (Apple silicon, macOS 13+)
 that analyzes tracks on your computer, marks sections on the seekbar and can auto-mix playlists (DJ Deckroom, beta).
 
+<p>
+  <img src="images/auto-dj.webp" alt="DJ Deckroom auto-mix mode in Jellynote: two decks with BPM, the next track waiting and the playing track" width="800">
+</p>
+<p><em>DJ Deckroom (beta): auto-mixes the playlist, one track into the next.</em></p>
+
+<p>
+  <img src="images/track-actions.webp" alt="Jellynote playlist with BPM per track and the track actions menu: Add to Playlist, Go to Artist, Track Info, Show in Finder" width="800">
+</p>
+<p><em>A playlist with each track's BPM, and the track actions menu.</em></p>
+
 ```sh
 brew install --cask alexdeplov/tap/jellynote
 ```
