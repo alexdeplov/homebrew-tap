@@ -1,0 +1,39 @@
+name: bump-jellynote
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [jellynote-release]
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump cask from appcast
+        id: bump
+        run: |
+          out="$(python3 scripts/bump.py)"; echo "$out"
+          if grep -q '^BUMPED' <<<"$out"; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "version=$(sed -E 's/BUMPED [^ ]+ -> ([^ ]+) .*/\1/' <<<"$out")" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Audit and install-test
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          brew tap alexdeplov/tap "$GITHUB_WORKSPACE"
+          brew style --cask alexdeplov/tap/jellynote
+          brew audit --cask --strict --online alexdeplov/tap/jellynote
+          brew install --cask alexdeplov/tap/jellynote
+          codesign --verify --deep --strict /Applications/Jellynote.app
+          brew uninstall --cask jellynote
+      - name: Commit
+        if: steps.bump.outputs.changed == 'true'
+        run: |
+          git config user.name "jellynote-tap-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add Casks/jellynote.rb
+          git commit -m "jellynote ${{ steps.bump.outputs.version }}"
+          git push
