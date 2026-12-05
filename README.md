@@ -20,6 +20,16 @@ brew install --cask alexdeplov/tap/jellynote
 Or in two steps: `brew tap alexdeplov/tap` then `brew install --cask jellynote`.
 (If Homebrew asks you to trust the tap, run `brew trust alexdeplov/tap`.)
 
+Homebrew installs the app as `/Applications/Jellynote.app`. It adds no `jellynote` command to Terminal:
+open Jellynote like any other Mac app.
+
+- In Finder, open **Applications** and double-click **Jellynote**.
+- Or press Command-Space, type `Jellynote` and press Return.
+- Or in Terminal: `open -a Jellynote`.
+
+The first time, macOS asks whether to open an app downloaded from the internet: click **Open**
+(Jellynote is signed and notarized by Apple).
+
 Jellynote updates itself. `brew upgrade --cask jellynote` also works.
 Uninstall: `brew uninstall --cask jellynote` (add `--zap` to remove settings and caches).
 Linux and FreeBSD builds: https://getjellynote.app/docs/
