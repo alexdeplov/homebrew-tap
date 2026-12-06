@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - .github/workflows/bump.yml
+      - Casks/jellynote.rb
+      - scripts/bump.py
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
