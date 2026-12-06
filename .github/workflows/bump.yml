@@ -1,5 +1,8 @@
 name: bump-jellynote
 on:
+  push:
+    paths:
+      - .github/workflows/bump.yml
   schedule:
     - cron: "23 */6 * * *"
   workflow_dispatch:
@@ -24,6 +27,7 @@ jobs:
         if: steps.bump.outputs.changed == 'true'
         run: |
           brew tap alexdeplov/tap "$GITHUB_WORKSPACE"
+          cp "$GITHUB_WORKSPACE/Casks/jellynote.rb" "$(brew --repository alexdeplov/tap)/Casks/jellynote.rb"
           brew style --cask alexdeplov/tap/jellynote
           brew audit --cask --strict --online alexdeplov/tap/jellynote
           brew install --cask alexdeplov/tap/jellynote
