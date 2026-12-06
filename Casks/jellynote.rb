@@ -15,10 +15,10 @@ cask "jellynote" do
     url "https://getjellynote.app/releases/appcast.xml"
     strategy :sparkle, &:short_version
   end
+
   # The app updates itself through Sparkle (SUAutomaticallyUpdate = true), so `brew upgrade`
   # must not fight it.
   auto_updates true
-
   # LSMinimumSystemVersion is 13.0 (= Ventura). The binary is arm64 only (no x86_64 slice).
   depends_on arch: :arm64
   depends_on macos: :ventura
