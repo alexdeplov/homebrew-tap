@@ -7,7 +7,7 @@ cask "jellynote" do
   # "latest" alias, so a pinned sha256 would break on every release.
   url "https://getjellynote.app/releases/Jellynote-#{version}.zip"
   name "Jellynote"
-  desc "Jellyfin music player with on-device track analysis and DJ auto-mix"
+  desc "Music player for Jellyfin and Plex with track analysis and DJ auto-mix"
   homepage "https://getjellynote.app/"
 
   # Sparkle feed, also the app's own SUFeedURL (Info.plist). Newest item is first in the feed.

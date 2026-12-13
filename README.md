@@ -1,6 +1,6 @@
 # Jellynote Homebrew tap
 
-[Jellynote](https://getjellynote.app/) is a free Jellyfin music player for macOS (Apple silicon, macOS 13+)
+[Jellynote](https://getjellynote.app/) is a free music player for Jellyfin and Plex for macOS (Apple silicon, macOS 13+)
 that analyzes tracks on your computer, marks sections on the seekbar and can auto-mix playlists (DJ Deckroom, beta).
 
 <p>
