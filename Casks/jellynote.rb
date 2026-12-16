@@ -1,7 +1,7 @@
 cask "jellynote" do
   # --- bumped automatically by scripts/bump.py (do not hand-edit these two lines in releases) ---
-  version "0.1.44"
-  sha256 "5c2655da721e4781d9e0f7760f461310f25b897c23785896b8d93b819b29742b"
+  version "0.1.45"
+  sha256 "b8d9b3cd310ae2986d604ed51044580b4cec93bf232e42e9b35aca8cf6df52d3"
 
   # IMPORTANT: use the VERSIONED zip. https://getjellynote.app/releases/Jellynote.zip is a moving
   # "latest" alias, so a pinned sha256 would break on every release.
